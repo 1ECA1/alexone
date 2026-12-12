@@ -427,137 +427,6 @@ export default function Home() {
       <HeroSection />
       <AboutSection />
 
-      {/* OUR TEAM SECTION */}
-      <section
-        id="team"
-        className="relative overflow-hidden bg-background px-3 py-20 sm:px-5 sm:py-24 lg:px-8 lg:py-28"
-      >
-        {/* Background effects */}
-        <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-primary/10 blur-[100px]" />
-        <div className="pointer-events-none absolute -right-32 bottom-10 h-72 w-72 rounded-full bg-cyan-400/10 blur-[100px]" />
-
-        <div className="relative mx-auto w-full max-w-[1600px]">
-          {/* Section heading */}
-          <div className="mx-auto mb-14 max-w-3xl text-center">
-            <span className="inline-flex rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary">
-              The People Behind Our Work
-            </span>
-
-            <h2 className="mt-5 text-4xl font-black tracking-tight text-text sm:text-5xl lg:text-6xl">
-              Meet Our{" "}
-              <span className="bg-gradient-to-r from-primary to-cyan-400 bg-clip-text text-transparent">
-                Team.
-              </span>
-            </h2>
-
-            <p className="mt-5 text-base leading-8 text-text/60 sm:text-lg">
-              We bring creativity, technical expertise, and a passion for
-              innovation together to build digital experiences that matter.
-            </p>
-          </div>
-
-          {/* Team cards */}
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {teamMembers.map((member, index) => (
-              <article
-                key={member.name}
-                className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-text/10 bg-card transition-all duration-300 active:scale-[0.99] active:border-primary/50 hover:-translate-y-2 hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/10"
-              >
-                {/* Profile image */}
-                <div className="relative h-72 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 sm:h-80">
-                  <img
-                    src={member.image}
-                    alt={`${member.name} profile`}
-                    loading="lazy"
-                    className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${
-                      member.name === "Alexander Chukwuka"
-                        ? "object-contain object-bottom"
-                        : "object-cover object-center"
-                    }`}
-                  />
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
-
-                  {/* Member number */}
-                  <span className="absolute left-5 top-5 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
-                    TEAM MEMBER {String(index + 1).padStart(2, "0")}
-                  </span>
-
-                  {/* Name on image */}
-                  <div className="absolute bottom-5 left-5 right-5">
-                    <h3 className="text-2xl font-extrabold text-white sm:text-3xl">
-                      {member.name}
-                    </h3>
-
-                    <p className="mt-2 text-sm font-semibold text-cyan-300">
-                      {member.role}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Member details */}
-                <div className="flex flex-1 flex-col p-6 sm:p-7">
-                  <p className="flex-1 text-sm leading-7 text-text/60 sm:text-base">
-                    {member.description}
-                  </p>
-
-                  {/* Skills */}
-                  <div className="mt-6">
-                    <h4 className="text-xs font-bold uppercase tracking-widest text-text/40">
-                      Expertise
-                    </h4>
-
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {member.skills.map((skill) => (
-                        <span
-                          key={skill}
-                          className="rounded-lg border border-text/10 bg-background px-3 py-2 text-xs font-medium text-text/70"
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Bottom accent */}
-                  <div className="mt-6 flex items-center justify-between border-t border-text/10 pt-5">
-                    <span className="text-sm font-bold text-text transition group-hover:text-primary">
-                      {index === 0
-                        ? "Leadership & Development"
-                        : "Our Expertise"}
-                    </span>
-
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-lg text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-white group-active:bg-primary group-active:text-white">
-                      ↗
-                    </span>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          {/* Team message */}
-          <div className="mt-12 rounded-3xl border border-text/10 bg-card p-7 text-center sm:p-10">
-            <h3 className="text-2xl font-extrabold text-text sm:text-3xl">
-              Great Solutions Start with Great Ideas.
-            </h3>
-
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-text/60 sm:text-base">
-              We believe in collaboration, continuous learning, and building
-              technology that creates real value. Together, we turn challenges
-              into opportunities.
-            </p>
-
-            <a
-              href="#contact"
-              className="mt-7 inline-flex items-center justify-center gap-3 rounded-xl bg-primary px-7 py-4 font-bold text-white shadow-lg shadow-primary/20 transition-all duration-300 active:scale-95 hover:-translate-y-1 hover:bg-primary/90"
-            >
-              Work With Our Team
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-      </section>
 
       {/* ================= FEATURED PROJECTS ================= */}
       <section
@@ -816,6 +685,141 @@ export default function Home() {
         </div>
       </section>
       {/* ================= END FEATURED PROJECTS ================= */}
+
+
+
+      {/* OUR TEAM SECTION */}
+      <section
+        id="team"
+        className="relative overflow-hidden bg-background px-3 py-20 sm:px-5 sm:py-24 lg:px-8 lg:py-28"
+      >
+        {/* Background effects */}
+        <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-primary/10 blur-[100px]" />
+        <div className="pointer-events-none absolute -right-32 bottom-10 h-72 w-72 rounded-full bg-cyan-400/10 blur-[100px]" />
+
+        <div className="relative mx-auto w-full max-w-[1600px]">
+          {/* Section heading */}
+          <div className="mx-auto mb-14 max-w-3xl text-center">
+            <span className="inline-flex rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary">
+              The People Behind Our Work
+            </span>
+
+            <h2 className="mt-5 text-4xl font-black tracking-tight text-text sm:text-5xl lg:text-6xl">
+              Meet Our{" "}
+              <span className="bg-gradient-to-r from-primary to-cyan-400 bg-clip-text text-transparent">
+                Team.
+              </span>
+            </h2>
+
+            <p className="mt-5 text-base leading-8 text-text/60 sm:text-lg">
+              We bring creativity, technical expertise, and a passion for
+              innovation together to build digital experiences that matter.
+            </p>
+          </div>
+
+          {/* Team cards */}
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {teamMembers.map((member, index) => (
+              <article
+                key={member.name}
+                className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-text/10 bg-card transition-all duration-300 active:scale-[0.99] active:border-primary/50 hover:-translate-y-2 hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/10"
+              >
+                {/* Profile image */}
+                <div className="relative h-72 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 sm:h-80">
+                  <img
+                    src={member.image}
+                    alt={`${member.name} profile`}
+                    loading="lazy"
+                    className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${
+                      member.name === "Alexander Chukwuka"
+                        ? "object-contain object-bottom"
+                        : "object-cover object-center"
+                    }`}
+                  />
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+
+                  {/* Member number */}
+                  <span className="absolute left-5 top-5 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
+                    TEAM MEMBER {String(index + 1).padStart(2, "0")}
+                  </span>
+
+                  {/* Name on image */}
+                  <div className="absolute bottom-5 left-5 right-5">
+                    <h3 className="text-2xl font-extrabold text-white sm:text-3xl">
+                      {member.name}
+                    </h3>
+
+                    <p className="mt-2 text-sm font-semibold text-cyan-300">
+                      {member.role}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Member details */}
+                <div className="flex flex-1 flex-col p-6 sm:p-7">
+                  <p className="flex-1 text-sm leading-7 text-text/60 sm:text-base">
+                    {member.description}
+                  </p>
+
+                  {/* Skills */}
+                  <div className="mt-6">
+                    <h4 className="text-xs font-bold uppercase tracking-widest text-text/40">
+                      Expertise
+                    </h4>
+
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {member.skills.map((skill) => (
+                        <span
+                          key={skill}
+                          className="rounded-lg border border-text/10 bg-background px-3 py-2 text-xs font-medium text-text/70"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Bottom accent */}
+                  <div className="mt-6 flex items-center justify-between border-t border-text/10 pt-5">
+                    <span className="text-sm font-bold text-text transition group-hover:text-primary">
+                      {index === 0
+                        ? "Leadership & Development"
+                        : "Our Expertise"}
+                    </span>
+
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-lg text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-white group-active:bg-primary group-active:text-white">
+                      ↗
+                    </span>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Team message */}
+          <div className="mt-12 rounded-3xl border border-text/10 bg-card p-7 text-center sm:p-10">
+            <h3 className="text-2xl font-extrabold text-text sm:text-3xl">
+              Great Solutions Start with Great Ideas.
+            </h3>
+
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-text/60 sm:text-base">
+              We believe in collaboration, continuous learning, and building
+              technology that creates real value. Together, we turn challenges
+              into opportunities.
+            </p>
+
+            <a
+              href="#contact"
+              className="mt-7 inline-flex items-center justify-center gap-3 rounded-xl bg-primary px-7 py-4 font-bold text-white shadow-lg shadow-primary/20 transition-all duration-300 active:scale-95 hover:-translate-y-1 hover:bg-primary/90"
+            >
+              Work With Our Team
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
 
       {/* OUR SERVICES SECTION */}
       <section
