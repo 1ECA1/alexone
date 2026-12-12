@@ -1059,7 +1059,9 @@ import { HeroSection, AboutSection } from "../components/HeroAbout";
 import alexImage from "../assets/alexander-profile.png";
 import { useEffect, useRef, useState } from "react";
 import NetworkBackground from "../components/NetworkBackground";
+import ObiefunaOkezie from "../assets/obiefuna-okezie.jpeg";
 import alAmeenImage from "../assets/al-ameen-abdul-azeez.png";
+import Alytics from "../assets/alytics.jpeg"
 
 
 import {
@@ -1138,19 +1140,19 @@ const reviews = [
   },
   {
     id: 2,
-    name: "Client Name",
-    role: "School Administrator",
-    image: "/images/client-2.jpg",
+    name: "Obiefuna Okezie",
+    role: "Managing Directorat Real Estate Consult & Design Ltd",
+    image: ObiefunaOkezie,
     message:
-      "Yesterday I attended my first event with lace Amis and I absolutely loved it. we had a tea ceremony at the beautiful hotel Palace and all the girls I met were super nice, with similar backgrounds and interesting experiences to share.",
+      "ALEXONE Digital Solutions delivered excellent service, demonstrating professionalism, creativity, and technical expertise. I appreciate their commitment to quality and would gladly recommend their services.",
   },
   {
     id: 3,
-    name: "Client Name",
+    name: "10alytics.io Global Hackathon",
     role: "Entrepreneur",
-    image: "/images/client-3.jpg",
+    image: Alytics,
     message:
-      "Yesterday I attended my first event with lace Amis and I absolutely loved it. we had a tea ceremony at the beautiful hotel Palace and all the girls I met were super nice, with similar backgrounds and interesting experiences to share.",
+      "ALEXONE Digital Solutions demonstrated impressive creativity and technical expertise in developing Health Resilience AI. Their commitment to innovation, quality, and delivering practical digital solutions was evident throughout the project. I highly recommend their services.",
   },
 ];
 
