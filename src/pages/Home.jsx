@@ -1059,6 +1059,7 @@ import { HeroSection, AboutSection } from "../components/HeroAbout";
 import alexImage from "../assets/alexander-profile.png";
 import { useEffect, useRef, useState } from "react";
 import NetworkBackground from "../components/NetworkBackground";
+import alAmeenImage from "../assets/al-ameen-abdul-azeez.png";
 
 
 import {
@@ -1188,16 +1189,16 @@ const teamMembers = [
     ],
     initials: "AC",
   },
-  {
-    name: "Creative Team Member",
-    role: "UI/UX Designer",
-    image:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85",
-    description:
-      "Focused on creating attractive, intuitive, and accessible interfaces that make technology easier to use.",
-    skills: ["UI Design", "UX Research", "Prototyping"],
-    initials: "CT",
-  },
+ {
+  name: "Al-ameen ABDUL-AZEEZ",
+  role: "UI/UX Designer",
+  category: "Creative Team Member",
+  image: alAmeenImage,
+  description:
+    "A creative team member focused on designing intuitive, engaging, and user-friendly digital experiences.",
+  skills: ["UI/UX Design", "User Interface Design", "User Experience Design"],
+  initials: "AA",
+},
   {
     name: "Technical Team Member",
     role: "Software Developer",
@@ -1779,6 +1780,20 @@ export default function Home() {
                       <h3 className="text-2xl font-bold text-text transition group-hover:text-primary">
                         {project.title}
                       </h3>
+
+{/* Animated background design */}
+<div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+  {/* Floating blue light orbs */}
+  <div className="projects-orb projects-orb-one" />
+  <div className="projects-orb projects-orb-two" />
+  <div className="projects-orb projects-orb-three" />
+
+  {/* Moving diagonal light */}
+  <div className="projects-light-beam" />
+
+  {/* Subtle geometric pattern */}
+  <div className="projects-pattern" />
+</div> 
 
                       <span className="text-sm font-bold text-primary">
                         {String(
