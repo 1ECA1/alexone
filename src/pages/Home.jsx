@@ -1,4 +1,3 @@
-
 // import { HeroSection, AboutSection } from "../components/HeroAbout";
 // import alexImage from "../assets/alex-represnt.png";
 // import { useEffect, useRef, useState } from "react";
@@ -64,8 +63,6 @@
 //     text: "Deploy early, collect feedback, and fix or refine in short cycles instead of one big release.",
 //   },
 // ];
-
-
 
 // const reviews = [
 //   {
@@ -1057,15 +1054,12 @@
 //   );
 // }
 
-
-
-
-
-
-
 import { HeroSection, AboutSection } from "../components/HeroAbout";
-import alexImage from "../assets/alex-represnt.png";
+// import alexImage from "../assets/alex-represnt.png";
+import alexImage from "../assets/alexander-profile.png";
 import { useEffect, useRef, useState } from "react";
+import NetworkBackground from "../components/NetworkBackground";
+
 
 import {
   ArrowDown,
@@ -1077,6 +1071,7 @@ import {
   ExternalLink,
   GraduationCap,
   Pencil,
+  CarFront,
   Plane,
   TrendingUp,
   Briefcase,
@@ -1131,8 +1126,6 @@ const buildProcess = [
   },
 ];
 
-
-
 const reviews = [
   {
     id: 1,
@@ -1140,7 +1133,7 @@ const reviews = [
     role: "Business Owner",
     image: "/images/client-1.jpg",
     message:
-      "Yesterday I attended my first event with lace Amis and I absolutely loved it. we had a tea ceremony at the beautiful hotel Palace and all the girls I met were super nice, with similar backgrounds and interesting experiences to share. I already booked more events and became a member. I will definitely recommend it!",
+      "Yesterday I attended my first event with lace Amis and I absolutely loved it. we had a tea ceremony at the beautiful hotel Palace and all the girls I met were super nice, with similar backgrounds and interesting experiences to share",
   },
   {
     id: 2,
@@ -1148,7 +1141,7 @@ const reviews = [
     role: "School Administrator",
     image: "/images/client-2.jpg",
     message:
-      "Yesterday I attended my first event with lace Amis and I absolutely loved it. we had a tea ceremony at the beautiful hotel Palace and all the girls I met were super nice, with similar backgrounds and interesting experiences to share. I already booked more events and became a member. I will definitely recommend it!",
+      "Yesterday I attended my first event with lace Amis and I absolutely loved it. we had a tea ceremony at the beautiful hotel Palace and all the girls I met were super nice, with similar backgrounds and interesting experiences to share.",
   },
   {
     id: 3,
@@ -1156,7 +1149,7 @@ const reviews = [
     role: "Entrepreneur",
     image: "/images/client-3.jpg",
     message:
-      "Yesterday I attended my first event with lace Amis and I absolutely loved it. we had a tea ceremony at the beautiful hotel Palace and all the girls I met were super nice, with similar backgrounds and interesting experiences to share. I already booked more events and became a member. I will definitely recommend it!",
+      "Yesterday I attended my first event with lace Amis and I absolutely loved it. we had a tea ceremony at the beautiful hotel Palace and all the girls I met were super nice, with similar backgrounds and interesting experiences to share.",
   },
 ];
 
@@ -1179,12 +1172,20 @@ const technologies = [
 const teamMembers = [
   {
     name: "Alexander Chukwuka",
-    role: "Founder & Lead Developer",
-    image:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=85",
+    role: "Founder & Lead Full-Stack Developer",
+    image: alexImage,
     description:
-      "Leading the vision, architecture, and development of digital solutions that turn ideas into practical products.",
-    skills: ["React", "MERN Stack", "Django"],
+      "Founder of ALEXONE Digital Solutions, building modern websites, full-stack applications, business platforms, and digital solutions. I work across frontend development, backend engineering, database design, and deployment to turn ideas into reliable digital products.",
+    skills: [
+      "React",
+      "JavaScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Django",
+      "Python",
+      "REST APIs",
+    ],
     initials: "AC",
   },
   {
@@ -1315,7 +1316,7 @@ const aboutStats = [
 export default function Home() {
   // Hooks must live INSIDE the component
   const [activeReview, setActiveReview] = useState(0);
-  const [reviewsPaused, setReviewsPaused] = useState(false);
+  // const [reviewsPaused, setReviewsPaused] = useState(false);
   const aboutRef = useRef(null);
   const [aboutVisible, setAboutVisible] = useState(false);
   const [statValues, setStatValues] = useState(aboutStats.map(() => 0));
@@ -1440,16 +1441,25 @@ export default function Home() {
   const nextReview = () =>
     setActiveReview((current) => (current + 1) % reviews.length);
 
-  // Auto-rotate reviews (pauses on hover/focus)
-  useEffect(() => {
-    if (reviewsPaused) return;
+  // // Auto-rotate reviews (pauses on hover/focus)
+  // useEffect(() => {
+  //   if (reviewsPaused) return;
 
+  //   const interval = window.setInterval(() => {
+  //     setActiveReview((current) => (current + 1) % reviews.length);
+  //   }, 6000);
+
+  //   return () => window.clearInterval(interval);
+  // }, [reviewsPaused]);
+
+  // Automatically rotate testimonials every 3 seconds
+  useEffect(() => {
     const interval = window.setInterval(() => {
       setActiveReview((current) => (current + 1) % reviews.length);
-    }, 6000);
+    }, 3000);
 
     return () => window.clearInterval(interval);
-  }, [reviewsPaused]);
+  }, []);
 
   // Auto-rotate projects (pauses on hover/focus)
   useEffect(() => {
@@ -1505,15 +1515,19 @@ export default function Home() {
                 className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-text/10 bg-card transition-all duration-300 active:scale-[0.99] active:border-primary/50 hover:-translate-y-2 hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/10"
               >
                 {/* Profile image */}
-                <div className="relative h-72 overflow-hidden bg-background sm:h-80">
+                <div className="relative h-72 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 sm:h-80">
                   <img
                     src={member.image}
                     alt={`${member.name} profile`}
                     loading="lazy"
-                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105 group-active:scale-105"
+                    className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${
+                      member.name === "Alexander Chukwuka"
+                        ? "object-contain object-bottom"
+                        : "object-cover object-center"
+                    }`}
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
 
                   {/* Member number */}
                   <span className="absolute left-5 top-5 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
@@ -1599,9 +1613,41 @@ export default function Home() {
       {/* ================= FEATURED PROJECTS ================= */}
       <section
         id="projects"
-        className="relative overflow-hidden bg-background px-4 py-24 sm:px-2 lg:px-10 lg:py-32"
+        className="relative isolate overflow-hidden bg-background px-4 py-24 sm:px-2 lg:px-10 lg:py-32"
       >
-        <div className="mx-auto w-full max-w-[1600px]">
+
+        {/* Animated projects background */}
+<div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+
+  {/* Moving blue grid */}
+  <div className="projects-grid absolute inset-0" />
+
+  {/* Blue ambient glow */}
+  <div className="projects-glow absolute -left-40 top-20 h-96 w-96 rounded-full bg-blue-500/10 blur-[120px]" />
+
+  <div className="projects-glow-delayed absolute -right-40 bottom-20 h-96 w-96 rounded-full bg-cyan-400/10 blur-[120px]" />
+
+  {/* Road and moving car */}
+  <div className="absolute bottom-5 left-0 h-16 w-full">
+
+    {/* Road line */}
+    <div className="absolute bottom-5 left-0 h-px w-full bg-gradient-to-r from-transparent via-blue-500/30 to-transparent" />
+
+    {/* Moving road dashes */}
+    <div className="projects-road absolute bottom-[19px] left-0 h-[2px] w-full" />
+
+    {/* Animated car */}
+    <div className="projects-car absolute bottom-5 left-0 text-blue-400">
+      <CarFront
+        size={48}
+        strokeWidth={1.5}
+        className="drop-shadow-[0_0_12px_rgba(59,130,246,0.9)]"
+      />
+    </div>
+  </div>
+</div>
+
+        <div className="relative z-10 mx-auto w-full max-w-[1600px]">
           {/* Section heading */}
           <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
@@ -1630,7 +1676,11 @@ export default function Home() {
 
               <button
                 type="button"
-                disabled={projectsLoading || featuredProjects.length === 0 || totalProjectPages <= 1}
+                disabled={
+                  projectsLoading ||
+                  featuredProjects.length === 0 ||
+                  totalProjectPages <= 1
+                }
                 onClick={() =>
                   setProjectPage(
                     (current) =>
@@ -1645,7 +1695,11 @@ export default function Home() {
 
               <button
                 type="button"
-                disabled={projectsLoading || featuredProjects.length === 0 || totalProjectPages <= 1}
+                disabled={
+                  projectsLoading ||
+                  featuredProjects.length === 0 ||
+                  totalProjectPages <= 1
+                }
                 onClick={() =>
                   setProjectPage((current) => (current + 1) % totalProjectPages)
                 }
@@ -1691,99 +1745,99 @@ export default function Home() {
               </div>
             ) : (
               visibleProjects.map((project, index) => (
-              <a
-                key={project._id || project.title}
-                href={project.liveUrl || "#projects"}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`View live ${project.title} website`}
-                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-text/10 bg-card transition duration-500 hover:-translate-y-2 hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/10"
-              >
-                {/* Project image */}
-                <div className="relative h-56 overflow-hidden bg-slate-900 sm:h-64">
-                  <img
-                    src={project.image}
-                    alt={`${project.title} project preview`}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
-                  />
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10" />
-
-                  <span className="absolute left-5 top-5 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
-                    {project.category}
-                  </span>
-
-                  <span className="absolute bottom-5 right-5 flex h-11 w-11 translate-y-3 items-center justify-center rounded-full bg-primary text-white opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                    <ExternalLink size={19} />
-                  </span>
-                </div>
-
-                {/* Project details */}
-                <div className="flex flex-1 flex-col p-6 sm:p-7">
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-2xl font-bold text-text transition group-hover:text-primary">
-                      {project.title}
-                    </h3>
-
-                    <span className="text-sm font-bold text-primary">
-                      {String(
-                        projectPage * projectsPerPage + index + 1,
-                      ).padStart(2, "0")}
-                    </span>
-                  </div>
-
-                  <p className="mt-4 flex-1 text-sm leading-7 text-text/60 sm:text-base">
-                    {project.description}
-                  </p>
-
-                  {/* Technologies */}
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {project.technologies.map((technology) => (
-                      <span
-                        key={technology}
-                        className="rounded-lg border border-text/10 bg-background px-3 py-2 text-xs font-medium text-text/70"
-                      >
-                        {technology}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Live website link */}
-                  <div className="mt-7 flex items-center justify-between border-t border-text/10 pt-5">
-                    <span className="text-sm font-bold text-text transition group-hover:text-primary">
-                      View Live Website
-                    </span>
-
-                    <ArrowUpRight
-                      size={20}
-                      className="text-primary transition duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                <a
+                  key={project._id || project.title}
+                  href={project.liveUrl || "#projects"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View live ${project.title} website`}
+                  className="group flex h-full flex-col overflow-hidden rounded-3xl border border-text/10 bg-card transition duration-500 hover:-translate-y-2 hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/10"
+                >
+                  {/* Project image */}
+                  <div className="relative h-56 overflow-hidden bg-slate-900 sm:h-64">
+                    <img
+                      src={project.image}
+                      alt={`${project.title} project preview`}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
                     />
+
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10" />
+
+                    <span className="absolute left-5 top-5 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
+                      {project.category}
+                    </span>
+
+                    <span className="absolute bottom-5 right-5 flex h-11 w-11 translate-y-3 items-center justify-center rounded-full bg-primary text-white opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                      <ExternalLink size={19} />
+                    </span>
                   </div>
-                </div>
-              </a>
+
+                  {/* Project details */}
+                  <div className="flex flex-1 flex-col p-6 sm:p-7">
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="text-2xl font-bold text-text transition group-hover:text-primary">
+                        {project.title}
+                      </h3>
+
+                      <span className="text-sm font-bold text-primary">
+                        {String(
+                          projectPage * projectsPerPage + index + 1,
+                        ).padStart(2, "0")}
+                      </span>
+                    </div>
+
+                    <p className="mt-4 flex-1 text-sm leading-7 text-text/60 sm:text-base">
+                      {project.description}
+                    </p>
+
+                    {/* Technologies */}
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {project.technologies.map((technology) => (
+                        <span
+                          key={technology}
+                          className="rounded-lg border border-text/10 bg-background px-3 py-2 text-xs font-medium text-text/70"
+                        >
+                          {technology}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Live website link */}
+                    <div className="mt-7 flex items-center justify-between border-t border-text/10 pt-5">
+                      <span className="text-sm font-bold text-text transition group-hover:text-primary">
+                        View Live Website
+                      </span>
+
+                      <ArrowUpRight
+                        size={20}
+                        className="text-primary transition duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                      />
+                    </div>
+                  </div>
+                </a>
               ))
             )}
           </div>
 
           {/* Carousel indicators */}
           {featuredProjects.length > projectsPerPage && (
-          <div className="mt-10 flex items-center justify-center gap-3">
-            {Array.from({ length: totalProjectPages }).map((_, index) => (
-              <button
-                key={index}
-                type="button"
-                onClick={() => setProjectPage(index)}
-                aria-label={`Show project group ${index + 1}`}
-                aria-current={projectPage === index ? "true" : undefined}
-                className={`h-2.5 rounded-full transition-all duration-300 ${
-                  projectPage === index
-                    ? "w-9 bg-primary"
-                    : "w-2.5 bg-text/20 hover:bg-primary/50"
-                }`}
-              />
-            ))}
-          </div>
+            <div className="mt-10 flex items-center justify-center gap-3">
+              {Array.from({ length: totalProjectPages }).map((_, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  onClick={() => setProjectPage(index)}
+                  aria-label={`Show project group ${index + 1}`}
+                  aria-current={projectPage === index ? "true" : undefined}
+                  className={`h-2.5 rounded-full transition-all duration-300 ${
+                    projectPage === index
+                      ? "w-9 bg-primary"
+                      : "w-2.5 bg-text/20 hover:bg-primary/50"
+                  }`}
+                />
+              ))}
+            </div>
           )}
 
           {featuredProjects.length > 0 && (
@@ -1912,38 +1966,56 @@ export default function Home() {
       </section>
 
       {/* CLIENT REVIEWS SECTION */}
+
+      {/* CLIENT REVIEWS SECTION */}
       <section
         id="reviews"
         aria-label="Client testimonials"
-        className="relative overflow-hidden bg-background px-4 py-20 sm:py-24 lg:py-28"
-        onMouseEnter={() => setReviewsPaused(true)}
-        onMouseLeave={() => setReviewsPaused(false)}
-        onFocusCapture={() => setReviewsPaused(true)}
-        onBlurCapture={() => setReviewsPaused(false)}
+        className="relative overflow-hidden bg-background px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28"
       >
-        <div className="relative mx-auto max-w-7xl">
-          {/* Previous arrow */}
-          <button
-            type="button"
-            onClick={previousReview}
-            aria-label="Previous review"
-            className="absolute left-0 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-text/5 text-text transition hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:h-12 sm:w-12"
-          >
-            <ChevronLeft size={22} />
-          </button>
+        {/* Animated background */}
+        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+          {/* Large moving blue light */}
+          <div className="testimonial-float absolute -left-40 top-10 h-96 w-96 rounded-full bg-blue-600/40 blur-[100px]" />
 
-          {/* Next arrow */}
-          <button
-            type="button"
-            onClick={nextReview}
-            aria-label="Next review"
-            className="absolute right-0 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-text/5 text-text transition hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:h-12 sm:w-12"
-          >
-            <ChevronRight size={22} />
-          </button>
+          {/* Large moving cyan light */}
+          <div className="testimonial-float-delayed absolute -right-40 bottom-0 h-[450px] w-[450px] rounded-full bg-cyan-400/30 blur-[120px]" />
 
-          {/* Slides: stacked in one grid cell so height fits the tallest review */}
-          <div className="mx-auto max-w-6xl grid max-w-3xl px-14 sm:px-16">
+          {/* Smaller floating light */}
+          <div className="testimonial-float absolute left-1/3 top-1/2 h-64 w-64 rounded-full bg-indigo-500/20 blur-[100px]" />
+
+          {/* Grid pattern */}
+          <div
+            className="absolute inset-0 opacity-[0.04]"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)",
+              backgroundSize: "45px 45px",
+            }}
+          />
+        </div>
+
+        <div className="relative z-10 mx-auto w-full max-w-[1600px]">
+          {/* Section heading */}
+          <div className="mb-12 text-center">
+            <span className="text-xs font-bold uppercase tracking-[0.3em] text-primary">
+              Testimonials
+            </span>
+
+            <h2 className="mt-3 text-3xl font-black uppercase tracking-tight text-text sm:text-4xl">
+              What Clients Say
+            </h2>
+
+            <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-primary" />
+
+            <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-text/60 sm:text-base">
+              Hear from people who have experienced our work and digital
+              solutions.
+            </p>
+          </div>
+
+          {/* Testimonial cards */}
+          <div className="relative grid w-full min-h-[390px] grid-cols-1 gap-6 md:min-h-0 md:grid-cols-3">
             {reviews.map((review, index) => {
               const isActive = index === activeReview;
 
@@ -1951,37 +2023,53 @@ export default function Home() {
                 <figure
                   key={review.id}
                   aria-hidden={!isActive}
-                  className={`col-start-1 row-start-1 flex flex-col items-center text-center transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${
-                    isActive ? "opacity-100" : "pointer-events-none opacity-0"
+                  className={`absolute inset-0 flex flex-col items-center rounded-2xl border border-text/5 bg-card px-6 py-8 text-center shadow-lg shadow-black/5 transition-all duration-700 ease-in-out motion-reduce:transition-none md:relative md:inset-auto md:translate-x-0 md:opacity-100 md:pointer-events-auto md:rounded-xl md:px-6 md:py-9 ${
+                    isActive
+                      ? "translate-x-0 opacity-100"
+                      : "pointer-events-none translate-x-10 opacity-0"
                   }`}
                 >
-                  <img
-                    src={review.image}
-                    alt={review.name}
-                    onError={(event) => {
-                      event.currentTarget.onerror = null;
-                      event.currentTarget.src = avatarFallback;
-                    }}
-                    className="h-24 w-24 rounded-full object-cover ring-2 ring-primary/20"
-                  />
+                  {/* Client photo */}
+                  <div className="mb-5 flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-primary/10 bg-background">
+                    <img
+                      src={review.image}
+                      alt={review.name}
+                      onError={(event) => {
+                        event.currentTarget.onerror = null;
+                        event.currentTarget.src = avatarFallback;
+                      }}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
 
-                  <blockquote className="mt-8 font-serif text-xl leading-9 text-text sm:text-2xl sm:leading-10">
+                  {/* Client name */}
+                  <h3 className="text-sm font-extrabold uppercase tracking-wide text-text">
+                    {review.name}
+                  </h3>
+
+                  <p className="mt-1 text-xs text-text/50">{review.role}</p>
+
+                  {/* Quote icon */}
+                  <div className="my-5 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-lg font-bold text-white">
+                    “
+                  </div>
+
+                  {/* Review */}
+                  <blockquote className="max-w-md font-serif text-sm leading-7 text-text/65 sm:text-base md:text-sm lg:text-base">
                     “{review.message}”
                   </blockquote>
 
-                  <figcaption className="mt-8">
-                    <p className="text-base font-semibold text-text">
-                      {review.name}
-                    </p>
-                    <p className="mt-1 text-sm text-text/60">{review.role}</p>
-                  </figcaption>
+                  {/* Bottom accent */}
+                  <div className="mt-auto pt-6">
+                    <div className="h-1 w-10 rounded-full bg-primary/70" />
+                  </div>
                 </figure>
               );
             })}
           </div>
 
           {/* More reviews button */}
-          <div className="mt-14 flex justify-center">
+          <div className="mt-10 flex justify-center">
             <a
               href="#contact"
               className="rounded-lg border border-text/10 bg-card px-7 py-3.5 text-sm font-semibold text-text transition duration-300 hover:border-primary hover:bg-primary hover:text-white"
@@ -1998,7 +2086,10 @@ export default function Home() {
         id="contact"
         className="relative overflow-hidden border-t border-white/10 px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-20"
       >
-        <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-8 lg:grid-cols-3 lg:gap-12">
+        <div className="pointer-events-none absolute inset-0 z-0">
+          <NetworkBackground />
+        </div>
+        <div className="relative z-10 mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-8 lg:grid-cols-3 lg:gap-12">
           {/* COLUMN 1: LET'S TALK */}
           <div className="flex flex-col items-start">
             <div className="mb-5 flex items-center gap-2">
@@ -2191,7 +2282,7 @@ export default function Home() {
         </div>
 
         {/* BOTTOM FOOTER LINE */}
-        <div className="mx-auto mt-14 flex w-full max-w-[1600px] flex-col justify-between gap-3 border-t border-white/10 pt-5 text-xs text-text/45 sm:flex-row sm:items-center">
+        <div className=" relative z-10 mx-auto mt-14 flex w-full max-w-[1600px] flex-col justify-between gap-3 border-t border-white/10 pt-5 text-xs text-text/45 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} ALEXONE Digital Solutions.</p>
 
           <p className="transition-colors duration-300 hover:text-primary">
@@ -2199,7 +2290,6 @@ export default function Home() {
           </p>
         </div>
       </section>
-
     </main>
   );
 }

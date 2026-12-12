@@ -182,3 +182,109 @@
     border-right-color: var(--border);
   }
 }
+
+
+
+
+
+/* ======================================
+   FEATURED PROJECTS BACKGROUND
+====================================== */
+
+.projects-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+  background-image:
+    radial-gradient(rgba(59, 130, 246, 0.4) 1px, transparent 1px);
+  background-size: 35px 35px;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 25%,
+    black 75%,
+    transparent
+  );
+}
+
+.projects-orb {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.12);
+  filter: blur(100px);
+  will-change: transform;
+}
+
+.projects-orb-one {
+  top: 5%;
+  left: -150px;
+  animation: projectOrbOne 12s ease-in-out infinite alternate;
+}
+
+.projects-orb-two {
+  right: -150px;
+  top: 30%;
+  background: rgba(6, 182, 212, 0.12);
+  animation: projectOrbTwo 15s ease-in-out infinite alternate;
+}
+
+.projects-orb-three {
+  bottom: -150px;
+  left: 40%;
+  background: rgba(59, 130, 246, 0.1);
+  animation: projectOrbThree 13s ease-in-out infinite alternate;
+}
+
+@keyframes projectOrbOne {
+  to {
+    transform: translate(180px, 100px) scale(1.3);
+  }
+}
+
+@keyframes projectOrbTwo {
+  to {
+    transform: translate(-180px, 120px) scale(1.25);
+  }
+}
+
+@keyframes projectOrbThree {
+  to {
+    transform: translate(100px, -120px) scale(1.3);
+  }
+}
+
+/* Moving diagonal light */
+.projects-light-beam {
+  position: absolute;
+  top: -50%;
+  left: -40%;
+  width: 30%;
+  height: 200%;
+  transform: rotate(25deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(59, 130, 246, 0.035),
+    transparent
+  );
+  animation: projectBeam 14s linear infinite;
+}
+
+@keyframes projectBeam {
+  from {
+    left: -40%;
+  }
+  to {
+    left: 140%;
+  }
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  .projects-orb,
+  .projects-light-beam {
+    animation: none;
+  }
+}

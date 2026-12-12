@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import alexImage from "../assets/alex-represnt.png";
+// import alexImage from "../assets/alex-represnt.png";
+import alexImage from "../assets/alexander-profile.png";
 
 import {
   ArrowDown,
@@ -62,8 +63,8 @@ const aboutHighlights = [
 
 const aboutSkills = [
   "React",
-  "JavaScript",
   "Django REST Framework",
+  "JavaScript",
   "Node.js",
   "PostgreSQL",
   "MongoDB",
@@ -127,7 +128,7 @@ export function HeroSection() {
         className="pointer-events-none absolute -right-32 bottom-0 -z-10 h-[360px] w-[360px] rounded-full bg-cyan-400/15 blur-[130px]"
       />
 
-      <div className="mx-auto grid w-full max-w-[1600px] items-center gap-14 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:px-10 lg:py-28">
+      <div className="mx-auto grid w-full max-w-[1600px] items-center gap-10 px-4 py-12 sm:gap-14 sm:px-6 sm:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:px-10 lg:py-28">
         {/* LEFT */}
         <div className="relative z-10">
           <div
@@ -208,11 +209,11 @@ export function HeroSection() {
         <div className="hx-panel relative mx-auto w-full max-w-[520px] lg:ml-auto">
           <div className="absolute inset-8 rounded-full bg-primary/30 blur-[90px]" />
 
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/15 bg-white/10 p-5 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-7">
+          <div className="relative overflow-hidden rounded-2xl sm:rounded-[2rem] border border-white/15 bg-white/10 p-3.5 sm:p-7 shadow-2xl shadow-black/40 backdrop-blur-xl">
             <div className="flex items-center justify-between border-b border-white/10 pb-5">
               <div>
-                <p className="text-lg font-bold">The full stack, covered</p>
-                <p className="mt-1 text-sm text-white/55">
+                <p className="text-base font-bold sm:text-lg">The full stack, covered</p>
+                <p className="mt-1 text-xs text-white/55 sm:text-sm">
                   From the interface to the database
                 </p>
               </div>
@@ -221,16 +222,16 @@ export function HeroSection() {
               </span>
             </div>
 
-            <ul className="mt-5 grid grid-cols-2 gap-3">
+            <ul className="mt-4 grid grid-cols-2 gap-2 sm:mt-5 sm:gap-3">
               {heroServices.map(({ icon: Icon, label }) => (
                 <li
                   key={label}
-                  className="group flex items-center gap-3 rounded-xl border border-white/10 bg-slate-950/40 p-3 transition duration-300 hover:border-cyan-300/50 hover:bg-white/10"
+                  className="group flex min-w-0 items-center gap-2 rounded-lg border border-white/10 bg-slate-950/40 p-2 sm:gap-3 sm:rounded-xl sm:p-3 transition duration-300 hover:border-cyan-300/50 hover:bg-white/10"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-slate-900 transition-transform duration-300 group-hover:scale-110">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-slate-900 transition-transform duration-300 group-hover:scale-110 sm:h-9 sm:w-9">
                     <Icon size={17} />
                   </span>
-                  <span className="text-sm font-semibold leading-tight text-white/90">
+                  <span className="min-w-0 text-xs font-semibold leading-tight text-white/90 sm:text-sm">
                     {label}
                   </span>
                 </li>
