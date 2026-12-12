@@ -1141,7 +1141,7 @@ const reviews = [
   {
     id: 2,
     name: "Obiefuna Okezie",
-    role: "Managing Directorat Real Estate Consult & Design Ltd",
+    role: "Managing Director / Managing Partner",
     image: ObiefunaOkezie,
     message:
       "ALEXONE Digital Solutions delivered excellent service, demonstrating professionalism, creativity, and technical expertise. I appreciate their commitment to quality and would gladly recommend their services.",
@@ -2031,69 +2031,74 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Testimonial cards */}
-          <div className="relative grid w-full min-h-[390px] grid-cols-1 gap-6 md:min-h-0 md:grid-cols-3">
-            {reviews.map((review, index) => {
-              const isActive = index === activeReview;
+        
+{/* Testimonial cards */}
+<div className="relative grid w-full grid-cols-1 gap-6 md:grid-cols-3">
+  {reviews.map((review, index) => {
+    const isActive = index === activeReview;
 
-              return (
-                <figure
-                  key={review.id}
-                  aria-hidden={!isActive}
-                  className={`absolute inset-0 flex flex-col items-center rounded-2xl border border-text/5 bg-card px-6 py-8 text-center shadow-lg shadow-black/5 transition-all duration-700 ease-in-out motion-reduce:transition-none md:relative md:inset-auto md:translate-x-0 md:opacity-100 md:pointer-events-auto md:rounded-xl md:px-6 md:py-9 ${
-                    isActive
-                      ? "translate-x-0 opacity-100"
-                      : "pointer-events-none translate-x-10 opacity-0"
-                  }`}
-                >
-                  {/* Client photo */}
-                  <div className="mb-5 flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-primary/10 bg-background">
-                    <img
-                      src={review.image}
-                      alt={review.name}
-                      onError={(event) => {
-                        event.currentTarget.onerror = null;
-                        event.currentTarget.src = avatarFallback;
-                      }}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
+    return (
+      <figure
+        key={review.id}
+        aria-hidden={!isActive}
+        className={`flex w-full min-w-0 flex-col items-center rounded-2xl border border-text/5 bg-card px-5 py-8 text-center shadow-lg shadow-black/5 transition-all duration-700 ease-in-out motion-reduce:transition-none md:relative md:inset-auto md:translate-x-0 md:opacity-100 md:pointer-events-auto md:rounded-xl md:px-6 md:py-9 ${
+          isActive
+            ? "relative translate-x-0 opacity-100"
+            : "pointer-events-none absolute inset-0 translate-x-10 opacity-0 md:pointer-events-auto"
+        }`}
+      >
+        {/* Client photo */}
+        <div className="mb-5 flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-primary/10 bg-background">
+          <img
+            src={review.image}
+            alt={review.name}
+            onError={(event) => {
+              event.currentTarget.onerror = null;
+              event.currentTarget.src = avatarFallback;
+            }}
+            className="h-full w-full object-cover"
+          />
+        </div>
 
-                  {/* Client name */}
-                  <h3 className="text-sm font-extrabold uppercase tracking-wide text-text">
-                    {review.name}
-                  </h3>
+        {/* Client name */}
+        <h3 className="text-sm font-extrabold uppercase tracking-wide text-text">
+          {review.name}
+        </h3>
 
-                  <p className="mt-1 text-xs text-text/50">{review.role}</p>
+        {/* Client role */}
+        <p className="mt-2 max-w-xs text-xs leading-6 text-text/50 sm:text-sm">
+          {review.role}
+        </p>
 
-                  {/* Quote icon */}
-                  <div className="my-5 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-lg font-bold text-white">
-                    “
-                  </div>
+        {/* Quote icon */}
+        <div className="my-5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-lg font-bold text-white">
+          “
+        </div>
 
-                  {/* Review */}
-                  <blockquote className="max-w-md font-serif text-sm leading-7 text-text/65 sm:text-base md:text-sm lg:text-base">
-                    “{review.message}”
-                  </blockquote>
+        {/* Review */}
+        <blockquote className="w-full max-w-md break-words font-serif text-sm leading-7 text-text/65 sm:text-base md:text-sm lg:text-base">
+          “{review.message}”
+        </blockquote>
 
-                  {/* Bottom accent */}
-                  <div className="mt-auto pt-6">
-                    <div className="h-1 w-10 rounded-full bg-primary/70" />
-                  </div>
-                </figure>
-              );
-            })}
-          </div>
+        {/* Bottom accent */}
+        <div className="mt-6 flex justify-center">
+          <div className="h-1 w-10 rounded-full bg-primary/70" />
+        </div>
+      </figure>
+    );
+  })}
+</div>
 
-          {/* More reviews button */}
-          <div className="mt-10 flex justify-center">
-            <a
-              href="#contact"
-              className="rounded-lg border border-text/10 bg-card px-7 py-3.5 text-sm font-semibold text-text transition duration-300 hover:border-primary hover:bg-primary hover:text-white"
-            >
-              More reviews
-            </a>
-          </div>
+{/* More reviews button */}
+<div className="mt-8 flex justify-center md:mt-10">
+  <a
+    href="#contact"
+    className="rounded-lg border border-text/10 bg-card px-7 py-3.5 text-sm font-semibold text-text transition duration-300 hover:border-primary hover:bg-primary hover:text-white"
+  >
+    More reviews
+  </a>
+</div>
+
         </div>
       </section>
 
