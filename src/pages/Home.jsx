@@ -154,7 +154,7 @@ const teamMembers = [
       "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=85",
     description:
       "Building dependable application features, backend services, and integrations to support business growth.",
-    skills: ["APIs", "Databases", "JavaScript, MongoDB Django, Python"];
+    skills: ["APIs", "Databases", "JavaScript", "MongoDB", "Django", "Python"],
     initials: "TD",
   },
 ];
